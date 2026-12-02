@@ -1,0 +1,14 @@
+# colcon 构建产物：由源码生成，不进版本库
+build/
+install/
+log/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 覆盖率与测试报告
+.coverage
+htmlcov/
+coverage.xml
