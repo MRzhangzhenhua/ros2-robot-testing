@@ -26,6 +26,7 @@ setup(
         'console_scripts': [
             'talker = my_robot_pkg.talker:main',
             'listener = my_robot_pkg.listener:main',
+            'add_server = my_robot_pkg.add_server:main',
         ],
     },
 )
