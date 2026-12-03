@@ -27,6 +27,7 @@ setup(
             'talker = my_robot_pkg.talker:main',
             'listener = my_robot_pkg.listener:main',
             'add_server = my_robot_pkg.add_server:main',
+            'move_server = my_robot_pkg.move_server:main',
         ],
     },
 )
