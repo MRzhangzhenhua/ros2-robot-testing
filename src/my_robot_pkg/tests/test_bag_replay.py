@@ -1,3 +1,10 @@
+"""Q5 · rosbag 回放测试（精确增量断言）.
+
+范式：CLI 观察法 —— 回放录制好的 bag，数 listener 日志增量.
+核心设计：回放前精确杀掉 talker、保留 listener，这样新增的 recv 只可能来自 bag.
+强断言：after - before == bag info 的消息数（精确相等，不是 "after > before"）.
+"""
+
 import subprocess
 import time
 import os
@@ -34,14 +41,17 @@ def test_bag_replay_case1(tmp_path):
                 m = re.search(r"Messages:\s*(\d+)", result_text)
                 assert m is not None
 
+                # 按命令行指纹精确定位 talker PID（launch 主进程命令行是 .launch.py，不会误匹配）
                 talker_pid_info = subprocess.run(
                     ["pgrep", "-f", "lib/my_robot_pkg/talker"],
                     capture_output=True, text=True,
                 )
                 talker_pid = int(talker_pid_info.stdout.strip())
+                # 只杀 talker：listener 必须留场，否则回放的消息没人接收
                 os.kill(talker_pid, signal.SIGTERM)
                 talker_alive = True
                 dead_line = time.time() + 5
+                # 信号 0 轮询确认 talker 真的死了，断言放在循环外
                 while time.time() < dead_line:
                     try:
                         os.kill(talker_pid, 0)
@@ -57,13 +67,15 @@ def test_bag_replay_case1(tmp_path):
                 )
                 assert listener_info.stdout.strip() != ""
 
+                # 日志基线：talker 已死，此刻起的 recv 增量只可能来自 bag 回放
                 before = log.read_text().count("recv #")
                 subprocess.run(
                     ["ros2", "bag", "play", str(bag_dir)],
                     capture_output=True, text=True,
                 )
-                time.sleep(0.5)
+                time.sleep(0.5)  # 等日志缓冲落盘，防读到旧快照
                 after = log.read_text().count("recv #")
+                # 精确相等：不多不少正好是 bag 里的消息数
                 assert after - before == int(m.group(1))
         finally:
             os.killpg(pgid, signal.SIGTERM)
