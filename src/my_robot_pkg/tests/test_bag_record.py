@@ -1,4 +1,5 @@
-"""Q5 · rosbag 录制测试（观察法 + 内容强断言）.
+"""
+Q5 · rosbag 录制测试（观察法 + 内容强断言）.
 
 范式：CLI 观察法 —— ros2 bag record 录包，再用 rosbag2_py 读包验内容.
 被测：launch 一次起 talker + listener，录制 /chatter 话题.

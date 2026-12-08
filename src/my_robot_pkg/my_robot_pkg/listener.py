@@ -21,6 +21,11 @@ def main(args=None):
     node = Listener()
     try:
         rclpy.spin(node)
+    except KeyboardInterrupt:
+        # SIGINT（launch 关节点 / Ctrl+C）时 spin 抛 KeyboardInterrupt，
+        # 接住它让 main 正常返回 exit 0，而不是被信号终止成 exit -2。
+        pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()

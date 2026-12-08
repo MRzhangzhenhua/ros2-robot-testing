@@ -1,4 +1,5 @@
-"""Q5 · rosbag 回放测试（精确增量断言）.
+"""
+Q5 · rosbag 回放测试（精确增量断言）.
 
 范式：CLI 观察法 —— 回放录制好的 bag，数 listener 日志增量.
 核心设计：回放前精确杀掉 talker、保留 listener，这样新增的 recv 只可能来自 bag.
@@ -46,7 +47,9 @@ def test_bag_replay_case1(tmp_path):
                     ["pgrep", "-f", "lib/my_robot_pkg/talker"],
                     capture_output=True, text=True,
                 )
-                talker_pid = int(talker_pid_info.stdout.strip())
+                pids = talker_pid_info.stdout.strip().splitlines()
+                assert len(pids) == 1, f"找到多个 talker 进程，说明有残留: {pids}"
+                talker_pid = int(pids[0])
                 # 只杀 talker：listener 必须留场，否则回放的消息没人接收
                 os.kill(talker_pid, signal.SIGTERM)
                 talker_alive = True
@@ -70,7 +73,7 @@ def test_bag_replay_case1(tmp_path):
                 # 日志基线：talker 已死，此刻起的 recv 增量只可能来自 bag 回放
                 before = log.read_text().count("recv #")
                 subprocess.run(
-                    ["ros2", "bag", "play", str(bag_dir)],
+                    ["ros2", "bag", "play", "--delay", "3.0", str(bag_dir)],
                     capture_output=True, text=True,
                 )
                 time.sleep(0.5)  # 等日志缓冲落盘，防读到旧快照

@@ -1,4 +1,5 @@
-"""Q3 · Service 服务调用测试（Future 签收法）.
+"""
+Q3 · Service 服务调用测试（Future 签收法）.
 
 范式：Service —— call_async 发请求 → spin_until_future_complete 驱动 → result() 签收.
 被测：add_server 提供 add_ints 服务（标准 AddTwoInts 接口）.
@@ -17,7 +18,7 @@ import pytest
 
 
 def call_service(a, b, tmp_path):
-    """起服务、发请求、签收结果；返回 sum。finally 保证进程与 rclpy 都收尾。"""
+    """起服务、发请求、签收结果；返回 sum。finally 保证进程与 rclpy 都收尾."""
     # 先把服务启动起来
     log = tmp_path / "server.log"
     with open(log, "w") as f:
@@ -65,13 +66,13 @@ def call_service(a, b, tmp_path):
     ],
 )
 def test_add_postive(a, b, excepted, tmp_path):
-    """正常 + 边界数值：正数、负数、零、上限，验返回值精确等于期望。"""
+    """正常 + 边界数值：正数、负数、零、上限，验返回值精确等于期望."""
     result = call_service(a, b, tmp_path)
     assert result == excepted
 
 
 def test_out_of_range(tmp_path):
-    """越界场景：sum=0 还不够，必须再验日志里的 REJECTED（双重证据）。"""
+    """越界场景：sum=0 还不够，必须再验日志里的 REJECTED（双重证据）."""
     total = call_service(1001, 5, tmp_path)
     assert total == 0
     log_text = (tmp_path / "server.log").read_text()
@@ -79,7 +80,7 @@ def test_out_of_range(tmp_path):
 
 
 def test_service_unavailable():
-    """异常状态：服务根本没起时 wait_for_service 应在超时后返回 False。"""
+    """异常状态：服务根本没起时 wait_for_service 应在超时后返回 False."""
     try:
         rclpy.init()
         node = Node("test_no_service")

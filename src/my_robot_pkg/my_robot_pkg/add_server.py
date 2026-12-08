@@ -1,4 +1,4 @@
-"""Q3 被测服务：带业务边界校验的加法 service。"""
+"""Q3 被测服务：带业务边界校验的加法 service."""
 
 import rclpy
 from rclpy.node import Node

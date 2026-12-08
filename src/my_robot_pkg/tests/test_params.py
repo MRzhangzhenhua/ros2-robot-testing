@@ -1,4 +1,5 @@
-"""Q2 · 参数注入测试（参数化 + 观察法）.
+"""
+Q2 · 参数注入测试（参数化 + 观察法）.
 
 范式：观察法 —— 用 --ros-args -p 注入参数，读 talker 打印的 params 日志断言.
 三组参数覆盖不同 topic_name / publish_rate / message，验证参数确实生效.

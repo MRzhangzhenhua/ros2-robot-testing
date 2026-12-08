@@ -1,4 +1,5 @@
-"""Q4 · Action 动作测试（Future 签收法，两/三遍 spin）.
+"""
+Q4 · Action 动作测试（Future 签收法，两/三遍 spin）.
 
 范式：Action —— send_goal → spin 收 goal_handle → get_result → spin 收 result.
 与 Service 的区别：Action 有 feedback 流、可取消、目标可被拒绝，要多次 spin.

@@ -1,4 +1,5 @@
-"""Q6 · Lifecycle 非法跳级测试（揭穿框架真实行为）.
+"""
+Q6 · Lifecycle 非法跳级测试（揭穿框架真实行为）.
 
 场景：从 unconfigured 直接发 ACTIVATE（跳过 configure），期望系统拒绝.
 
@@ -27,13 +28,16 @@ from lifecycle_msgs.srv import GetState, ChangeState
 def test_lifecycle_illegal(tmp_path):
     log = tmp_path / "lifecycle.log"
     with open(log, "w") as f:
-        p = subprocess.Popen(["ros2", "run", "my_robot_pkg", "lifecycle_talker"],
-                             stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
+        p = subprocess.Popen(
+            ["ros2", "run", "my_robot_pkg", "lifecycle_talker",
+             "--ros-args", "-r", "__node:=lifecycle_talker_illegal"],
+            stdout=f, stderr=subprocess.STDOUT, start_new_session=True,
+        )
         pgid = p.pid
         try:
             rclpy.init()
             node = rclpy.create_node("lifecycle_test_node")
-            client = node.create_client(GetState, '/lifecycle_talker/get_state')
+            client = node.create_client(GetState, '/lifecycle_talker_illegal/get_state')
             assert client.wait_for_service(timeout_sec=5) is True
 
             future = client.call_async(GetState.Request())
@@ -43,7 +47,8 @@ def test_lifecycle_illegal(tmp_path):
             assert resp is not None, "5 秒内没收到 get_state 响应"
             state_id = resp.current_state.id
             assert state_id == State.PRIMARY_STATE_UNCONFIGURED
-            change_client = node.create_client(ChangeState, '/lifecycle_talker/change_state')
+            change_client = node.create_client(
+                ChangeState, '/lifecycle_talker_illegal/change_state')
 
             # 非法跳级：unconfigured 直接 ACTIVATE，跳过 configure
             change_req = ChangeState.Request()

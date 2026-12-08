@@ -1,4 +1,4 @@
-"""Q4 被测服务：模拟「移动 N 步」的 action server，带反馈与取消。"""
+"""Q4 被测服务：模拟「移动 N 步」的 action server，带反馈与取消."""
 
 import time
 

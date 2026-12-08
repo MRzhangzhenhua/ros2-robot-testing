@@ -1,4 +1,5 @@
-"""Q6 · Lifecycle 节点状态机测试（Service Future 签收法 + Topic 副作用观察）.
+"""
+Q6 · Lifecycle 节点状态机测试（Service Future 签收法 + Topic 副作用观察）.
 
 范式：改状态走 change_state / get_state 两个服务（call_async → spin → result），
       验副作用（active 后发话题）用订阅观察法.

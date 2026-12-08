@@ -1,4 +1,5 @@
-"""Q6 · TF 静态坐标变换测试（Topic 观察法变体）.
+"""
+Q6 · TF 静态坐标变换测试（Topic 观察法变体）.
 
 范式：TF 本质是订阅 /tf_static 的观察法 —— TransformListener 订阅后填 Buffer，
       测试再从 Buffer 查变换，不主动发请求.

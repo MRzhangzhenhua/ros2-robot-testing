@@ -24,6 +24,7 @@ setup(
     extras_require={
         'test': [
             'pytest',
+            'pytest-cov',
         ],
     },
     entry_points={
