@@ -34,6 +34,8 @@ setup(
             'add_server = my_robot_pkg.add_server:main',
             'move_server = my_robot_pkg.move_server:main',
             'lifecycle_talker = my_robot_pkg.lifecycle_talker:main',
+            'odom_source = my_robot_pkg.odom_source:main',
+            'fault_injector = my_robot_pkg.fault_injector:main',
         ],
     },
 )
