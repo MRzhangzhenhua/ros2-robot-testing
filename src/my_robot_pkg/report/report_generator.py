@@ -1,4 +1,5 @@
-"""Q12 测试报告生成器：多源数据采集 -> Jinja2 模板渲染 -> HTML 落盘。
+"""
+Q12 测试报告生成器：多源数据采集 -> Jinja2 模板渲染 -> HTML 落盘.
 
 数据归数据，样子归样子：本脚本只负责把数字算准，HTML 长什么样全写在 HTML_TEMPLATE 里。
 改版式不用动一行 Python 代码，这是模板引擎最大的价值。
@@ -16,7 +17,8 @@ HISTORY_PATH = "src/my_robot_pkg/report/history.json"
 
 # ---------- 数据源 1：colcon test-result 统计 ----------
 def parse_test_summary(text):
-    """从 Summary 行抠出用例统计。
+    """
+    从 Summary 行抠出用例统计.
 
     re.search 返回 Match 对象，.group(1) 取第一个捕获组，再 int() 转整数。
     """
@@ -30,7 +32,7 @@ def parse_test_summary(text):
 
 # ---------- 数据源 2：coverage.xml ----------
 def parse_coverage(path):
-    """解析覆盖率总览 + 未覆盖模块 Top5，返回 dict 供模板渲染。"""
+    """解析覆盖率总览 + 未覆盖模块 Top5，返回 dict 供模板渲染."""
     root = ET.parse(path).getroot()
     modules = []
     for elem in root.iter("class"):
@@ -48,7 +50,8 @@ def parse_coverage(path):
 
 # ---------- 数据源 3：性能基线九维度 ----------
 def build_metrics():
-    """构造九项性能基线，算出相对偏移与恶化标记。
+    """
+    构造九项性能基线，算出相对偏移与恶化标记.
 
     偏移公式 (current - baseline) / baseline 是相对变化：
     20->30 涨 50%，80->90 只涨 12.5%，绝对差值都是 10 但严重程度天差地别。
@@ -59,7 +62,13 @@ def build_metrics():
         {"name": "内存", "baseline": 500.0, "current": 700.0, "unit": "MB", "higher_is_bad": True},
         {"name": "磁盘空间", "baseline": 100.0, "current": 80.0, "unit": "GB", "higher_is_bad": False},
         {"name": "消息频率", "baseline": 50.0, "current": 55.0, "unit": "Hz", "higher_is_bad": False},
-        {"name": "指令响应时间", "baseline": 120.0, "current": 180.0, "unit": "ms", "higher_is_bad": True},
+        {
+            "name": "指令响应时间",
+            "baseline": 120.0,
+            "current": 180.0,
+            "unit": "ms",
+            "higher_is_bad": True,
+        },
         {"name": "任务完成时间", "baseline": 8.0, "current": 10.0, "unit": "s", "higher_is_bad": True},
         {"name": "电机温度", "baseline": 35.0, "current": 42.0, "unit": "°C", "higher_is_bad": True},
         {"name": "电池消耗", "baseline": 10.0, "current": 15.0, "unit": "%", "higher_is_bad": True},
@@ -81,7 +90,8 @@ def build_metrics():
 
 # ---------- 数据源 4：失败/跳过用例清单 ----------
 def parse_failures(path):
-    """从 pytest.xml 抠出失败/错误/跳过用例清单。
+    """
+    从 pytest.xml 抠出失败/错误/跳过用例清单.
 
     find() 找不到子元素时返回 None（不是空字符串），故用 is not None 判断。
     通过用例是光杆 <testcase/>，没有子元素，自然不会被收进清单。
@@ -106,7 +116,7 @@ def parse_failures(path):
 
 # ---------- 数据源 5：历史趋势（json 持久化） ----------
 def load_history(path):
-    """读历史记录；首次运行文件不存在时返回空 dict（这是正常状态，不是错误）。"""
+    """读历史记录；首次运行文件不存在时返回空 dict（这是正常状态，不是错误）."""
     try:
         with open(path, encoding="utf-8") as f:
             return json.load(f)
@@ -115,7 +125,7 @@ def load_history(path):
 
 
 def save_history(path, today_data):
-    """把今天的数字记一笔；key 用日期，同一天重跑会覆盖旧值。"""
+    """把今天的数字记一笔；key 用日期，同一天重跑会覆盖旧值."""
     history = load_history(path)
     history[date.today().isoformat()] = today_data
     with open(path, "w", encoding="utf-8") as f:
@@ -124,7 +134,7 @@ def save_history(path, today_data):
 
 
 def calc_delta(history, today_line_rate):
-    """算今日覆盖率较上一次的差值；无历史返回 None 供模板显示「—」。"""
+    """算今日覆盖率较上一次的差值；无历史返回 None 供模板显示「—」."""
     if not history:
         return None
     # 日期字符串 "2026-12-09" 的字典序就是时间序，排序后取最后一个即最近一次
@@ -141,7 +151,11 @@ HTML_TEMPLATE = """
 <meta charset="utf-8">
 <title>ROS2 测试报告</title>
 <style>
-  body { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; margin: 2em; color: #222; }
+  body {
+    font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    margin: 2em;
+    color: #222;
+  }
   h1 { color: #1a73e8; border-bottom: 2px solid #1a73e8; padding-bottom: 0.3em; }
   h2 { color: #333; margin-top: 1.6em; }
   table { border-collapse: collapse; width: 100%; margin: 1em 0; }
@@ -164,7 +178,9 @@ HTML_TEMPLATE = """
 
 <h2>二、代码覆盖率</h2>
 <p>
-  行覆盖率 <span class="{{ 'bad' if coverage.line_rate < 0.6 else 'good' }}">{{ "%.2f"|format(coverage.line_rate * 100) }}%</span>，
+  行覆盖率
+  <span class="{{ 'bad' if coverage.line_rate < 0.6 else 'good' }}"
+  >{{ "%.2f"|format(coverage.line_rate * 100) }}%</span>，
   分支覆盖率 {{ "%.2f"|format(coverage.branch_rate * 100) }}%
 </p>
 <p>
@@ -222,7 +238,7 @@ HTML_TEMPLATE = """
 
 
 def main():
-    """采集五路数据 -> 渲染 -> 落盘。在 ~/ros2_ws 目录下运行。"""
+    """采集五路数据 -> 渲染 -> 落盘。在 ~/ros2_ws 目录下运行."""
     # 注：29 是变异验证时的临时值，验证完已改回真实基线 27
     summary = parse_test_summary("Summary: 27 tests, 0 errors, 0 failures, 1 skipped")
     coverage = parse_coverage("build/my_robot_pkg/coverage.xml")
