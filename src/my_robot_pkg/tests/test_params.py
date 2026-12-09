@@ -13,6 +13,7 @@ import os
 import signal
 
 
+@pytest.mark.regression
 @pytest.mark.parametrize(
     "topic,rate,msg",
     [

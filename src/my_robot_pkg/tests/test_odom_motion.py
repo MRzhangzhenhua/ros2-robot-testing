@@ -7,6 +7,7 @@ import pytest
 
 
 @pytest.mark.gazebo
+@pytest.mark.slow
 def test_odom_moves():
     try:
         rclpy.init()
@@ -46,6 +47,7 @@ def test_odom_moves():
 
 
 @pytest.mark.gazebo
+@pytest.mark.slow
 def test_odom_no_motion():
     try:
         rclpy.init()

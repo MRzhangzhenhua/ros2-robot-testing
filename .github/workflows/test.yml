@@ -1,5 +1,9 @@
 name: AutoTestAction
-on: [push]
+on: 
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 18 * * *'
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -16,7 +20,15 @@ jobs:
         run: |
           source /opt/ros/humble/setup.bash
           colcon build
-      - name: Test
+      - name: Test (smoke)
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          source install/setup.bash
+          colcon test --pytest-args ' -m' 'smoke' --event-handlers console_direct+ && colcon test-result --verbose
+      - name: Test (full)
+        if: github.event_name != 'pull_request'
         shell: bash
         run: |
           source /opt/ros/humble/setup.bash

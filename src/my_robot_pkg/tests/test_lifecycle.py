@@ -20,8 +20,10 @@ import signal
 from lifecycle_msgs.msg import State, Transition
 from lifecycle_msgs.srv import GetState, ChangeState
 from std_msgs.msg import String
+import pytest
 
 
+@pytest.mark.smoke
 def test_lifecycle_case1(tmp_path):
     log = tmp_path / "lifecycle.log"
     with open(log, "w") as f:

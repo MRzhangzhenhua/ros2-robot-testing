@@ -21,6 +21,7 @@ import signal
 from rclpy.time import Time
 
 
+@pytest.mark.smoke
 def test_static_transform(tmp_path):
     log = tmp_path / "tf_log.log"
     with open(log, "w") as f:

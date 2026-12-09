@@ -23,8 +23,10 @@ import os
 import signal
 from lifecycle_msgs.msg import State, Transition
 from lifecycle_msgs.srv import GetState, ChangeState
+import pytest
 
 
+@pytest.mark.regression
 def test_lifecycle_illegal(tmp_path):
     log = tmp_path / "lifecycle.log"
     with open(log, "w") as f:

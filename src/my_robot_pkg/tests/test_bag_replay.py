@@ -11,8 +11,10 @@ import time
 import os
 import signal
 import re
+import pytest
 
 
+@pytest.mark.regression
 def test_bag_replay_case1(tmp_path):
     log = tmp_path / "launch.log"
     with open(log, "w") as f:

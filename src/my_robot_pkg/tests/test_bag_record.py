@@ -17,8 +17,10 @@ from rosbag2_py import ConverterOptions
 from rosbag2_py import SequentialReader
 from rclpy.serialization import deserialize_message
 from std_msgs.msg import String
+import pytest
 
 
+@pytest.mark.regression
 def test_bag_record_case1(tmp_path):
     log = tmp_path / "record.log"
     with open(log, "w") as f:

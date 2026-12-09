@@ -11,8 +11,10 @@ import subprocess
 import time
 import os
 import signal
+import pytest
 
 
+@pytest.mark.smoke
 def test_pubsub_delivery(tmp_path):
     log = tmp_path / "listener.log"
     with open(log, 'w') as f:

@@ -7,6 +7,7 @@ import unittest
 import launch_testing.asserts
 
 
+@pytest.mark.slow
 @pytest.mark.launch_test
 @launch_testing.markers.keep_alive
 def generate_test_description():

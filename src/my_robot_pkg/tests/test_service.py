@@ -56,6 +56,7 @@ def call_service(a, b, tmp_path):
             rclpy.shutdown()
 
 
+@pytest.mark.smoke
 @pytest.mark.parametrize(
     "a,b,excepted",
     [
@@ -71,6 +72,7 @@ def test_add_postive(a, b, excepted, tmp_path):
     assert result == excepted
 
 
+@pytest.mark.regression
 def test_out_of_range(tmp_path):
     """越界场景：sum=0 还不够，必须再验日志里的 REJECTED（双重证据）."""
     total = call_service(1001, 5, tmp_path)
@@ -79,6 +81,7 @@ def test_out_of_range(tmp_path):
     assert "REJECTED" in log_text
 
 
+@pytest.mark.regression
 def test_service_unavailable():
     """异常状态：服务根本没起时 wait_for_service 应在超时后返回 False."""
     try:

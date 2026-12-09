@@ -12,8 +12,10 @@ import time
 import rclpy
 from nav_msgs.msg import Odometry
 from std_msgs.msg import String
+import pytest
 
 
+@pytest.mark.slow
 def test_insertErro_case1():
     """
     Delay 模式：到达时刻 − 消息携带时间戳，显著大于 normal 基线.
@@ -86,6 +88,7 @@ def test_insertErro_case1():
                 proc.wait()
 
 
+@pytest.mark.slow
 def test_drop_detected():
     """
     Drop 模式：三方证据——原始流照常 / 故障流静默 / 诊断码报警.

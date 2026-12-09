@@ -20,6 +20,7 @@ from rclpy.action import ActionClient
 from rclpy.node import Node
 
 
+@pytest.mark.smoke
 def test_action_success(tmp_path):
     """正常完成：目标被接受 → 收到 feedback → 最终 result 是 1..5 递增序列."""
     log = tmp_path / "action.log"
@@ -70,6 +71,7 @@ def test_action_success(tmp_path):
             rclpy.shutdown()
 
 
+@pytest.mark.regression
 def test_action_cancel(tmp_path):
     """取消场景：目标执行中取消，验取消返回码 + 部分结果 + 日志 CANCELED 三处."""
     log = tmp_path / "action.log"
@@ -127,6 +129,7 @@ def test_action_cancel(tmp_path):
             rclpy.shutdown()
 
 
+@pytest.mark.regression
 @pytest.mark.parametrize(
     "order", [-1, 0, 21],
 )
@@ -167,6 +170,7 @@ def test_action_rejected(order, tmp_path):
             rclpy.shutdown()
 
 
+@pytest.mark.regression
 def test_action_unavailable():
     """异常状态：服务端不存在时 wait_for_server 应在超时后返回 False."""
     try:
