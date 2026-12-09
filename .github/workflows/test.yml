@@ -12,6 +12,7 @@ jobs:
       - name: Install deps
         run: apt-get update && apt-get install -y python3-colcon-common-extensions
       - name: Build
+        shell: bash
         run: |
           source /opt/ros/humble/setup.bash
           colcon build
