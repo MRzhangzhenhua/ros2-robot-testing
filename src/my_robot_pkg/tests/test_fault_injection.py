@@ -1,7 +1,8 @@
-"""Q9 故障注入测试：delay / drop 两种注入的观察与断言。
+"""
+Q9 故障注入测试：delay / drop 两种注入的观察与断言.
 
 说明：本文件为测试代码。导师只提供被测产品节点（odom_source.py /
-fault_injector.py）与概念纠偏，测试用例由学习者亲手编写、亲手运行。
+fault_injector.py）与概念纠偏，测试用例由学习者亲手编写、亲手运行.
 """
 import os
 import signal
@@ -14,10 +15,11 @@ from std_msgs.msg import String
 
 
 def test_insertErro_case1():
-    """delay 模式：到达时刻 − 消息携带时间戳，显著大于 normal 基线。
+    """
+    Delay 模式：到达时刻 − 消息携带时间戳，显著大于 normal 基线.
 
     观察点不是「值差」——delay 下值和 stamp 都没变，值差恒为 0 会假绿；
-    真正的证据是「消息迟到了多久」。
+    真正的证据是「消息迟到了多久」.
     """
     try:
         rclpy.init()
@@ -85,12 +87,13 @@ def test_insertErro_case1():
 
 
 def test_drop_detected():
-    """drop 模式：三方证据——原始流照常 / 故障流静默 / 诊断码报警。
+    """
+    Drop 模式：三方证据——原始流照常 / 故障流静默 / 诊断码报警.
 
     观察点又换了一个维度：drop 下 odom_faulty 一条都不发，
-    所以看的是「有没有消息」+「诊断码说了什么」，而不是值差或时间差。
+    所以看的是「有没有消息」+「诊断码说了什么」，而不是值差或时间差.
     只验「收不到故障流」不够——话题名写错、注入器没起来也会收不到；
-    必须同时验原始流在发、诊断码报 SENSOR_TIMEOUT，才能证明是主动丢弃。
+    必须同时验原始流在发、诊断码报 SENSOR_TIMEOUT，才能证明是主动丢弃.
     """
     node = None
     odom_source = None

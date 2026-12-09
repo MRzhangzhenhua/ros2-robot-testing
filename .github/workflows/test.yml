@@ -10,9 +10,15 @@ jobs:
       - name: say hi
         run: echo "CI is alive"
       - name: Install deps
-        run: apt-get update && apt-get install -y python3-colcon-common-extensions
+        run: apt-get update && apt-get install -y python3-colcon-common-extensions python3-pytest python3-pytest-cov ros-humble-ament-copyright ros-humble-ament-flake8 ros-humble-ament-pep257
       - name: Build
         shell: bash
         run: |
           source /opt/ros/humble/setup.bash
           colcon build
+      - name: Test
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          source install/setup.bash
+          colcon test --pytest-args ' -m' 'not gazebo' && colcon test-result --verbose

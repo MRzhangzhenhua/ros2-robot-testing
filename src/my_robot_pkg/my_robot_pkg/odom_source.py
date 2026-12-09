@@ -5,9 +5,10 @@ from nav_msgs.msg import Odometry
 
 
 class OdomSource(Node):
-    """健康里程计数据源（Q9 测试环境）：匀速直线运动，x = speed * t。
+    """
+    健康里程计数据源（Q9 测试环境）：匀速直线运动，x = speed * t.
 
-    不依赖 Gazebo，纯 ROS2 节点，测试启动快、可重复，适合做注入基线。
+    不依赖 Gazebo，纯 ROS2 节点，测试启动快、可重复，适合做注入基线.
     """
 
     def __init__(self):

@@ -9,7 +9,8 @@ from std_msgs.msg import String
 
 
 class FaultInjector(Node):
-    """故障注入器（Q9 被测产品）：订阅 odom_raw，按 mode 改写后发布 odom_faulty。
+    """
+    故障注入器（Q9 被测产品）：订阅 odom_raw，按 mode 改写后发布 odom_faulty.
 
     模式：
       normal 原样转发；noise 加高斯噪声 sigma；delay 延迟 delay_sec 秒；

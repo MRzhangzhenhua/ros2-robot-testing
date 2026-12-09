@@ -3,8 +3,10 @@ import rclpy
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
 from std_srvs.srv import Empty
+import pytest
 
 
+@pytest.mark.gazebo
 def test_odom_moves():
     try:
         rclpy.init()
@@ -43,6 +45,7 @@ def test_odom_moves():
         rclpy.shutdown()
 
 
+@pytest.mark.gazebo
 def test_odom_no_motion():
     try:
         rclpy.init()
