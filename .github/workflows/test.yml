@@ -14,7 +14,7 @@ jobs:
       - name: say hi
         run: echo "CI is alive"
       - name: Install deps
-        run: apt-get update && apt-get install -y python3-colcon-common-extensions python3-pytest python3-pytest-cov ros-humble-ament-copyright ros-humble-ament-flake8 ros-humble-ament-pep257 ros-humble-example-interfaces ros-humble-lifecycle-msgs ros-humble-rosbag2 ros-humble-tf2-ros ros-humble-tf2-geometry-msgs ros-humble-std-srvs ros-humble-geometry-msgs ros-humble-nav-msgs
+        run: apt-get update && apt-get install -y python3-colcon-common-extensions python3-pytest python3-pytest-cov ros-humble-ament-copyright ros-humble-ament-flake8 ros-humble-ament-pep257 ros-humble-example-interfaces ros-humble-lifecycle-msgs ros-humble-rosbag2 ros-humble-tf2-ros ros-humble-tf2-geometry-msgs ros-humble-std-srvs ros-humble-geometry-msgs ros-humble-nav-msgs python3-jinja2
       - name: Build
         shell: bash
         run: |
@@ -34,8 +34,17 @@ jobs:
           source /opt/ros/humble/setup.bash
           source install/setup.bash
           colcon test --pytest-args ' -m' 'not gazebo' --event-handlers console_direct+ && colcon test-result --verbose
+      - name: Generate report
+        shell: bash
+        run: |
+          python3 src/my_robot_pkg/report/report_generator.py
       - name: Upload coverage
         uses: actions/upload-artifact@v4
         with:
           name: coverage-report
           path: build/my_robot_pkg/coverage.xml
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: report.html
