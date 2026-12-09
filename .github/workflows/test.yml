@@ -3,7 +3,15 @@ on: [push]
 jobs:
   test:
     runs-on: ubuntu-latest
+    container: 
+      image: ros:humble
     steps:
       - uses: actions/checkout@v4
       - name: say hi
         run: echo "CI is alive"
+      - name: Install deps
+        run: apt-get update && apt-get install -y python3-colcon-common-extensions
+      - name: Build
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon build
