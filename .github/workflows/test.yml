@@ -22,3 +22,8 @@ jobs:
           source /opt/ros/humble/setup.bash
           source install/setup.bash
           colcon test --pytest-args ' -m' 'not gazebo' --event-handlers console_direct+ && colcon test-result --verbose
+      - name: Upload coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: build/my_robot_pkg/coverage.xml
